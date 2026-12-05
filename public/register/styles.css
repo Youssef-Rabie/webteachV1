@@ -1,0 +1,273 @@
+/* ================== Base Reset ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  max-width: 100vw;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(to right, #c06c84, #6c5b7b, #355c7d);
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+
+/* ================== Landing Text ================== */
+.text {
+  position: absolute;
+  top: 22%;
+  left: 13%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 20px;
+  margin: 30px;
+  z-index: 10;
+  animation: landing 2s ease-in-out;
+}
+
+.text h1 {
+  padding: 20px;
+  font-size: 60px;
+  color: #fff;
+  animation: floatUpDown 2s ease-in-out infinite;
+}
+
+.text h3 {
+  color: #fff;
+  font-size: 18px;
+}
+
+/* ================== Form Wrapper ================== */
+.wapper {
+  width: 100%;
+  max-width: 420px;
+  background-color: transparent;
+  border: 2px solid rgba(225, 225, 225, 0.2);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  border-radius: 10px;
+  padding: 30px 40px;
+  animation: landingRL 2s ease-in-out;
+}
+
+.wapper h1 {
+  font-size: 28px;
+  text-align: center;
+}
+
+/* ================== Input Box ================== */
+.inputbox {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 20px 0;
+}
+
+.inputbox input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 2px solid rgba(225, 225, 225, 0.2);
+  border-radius: 40px;
+  font-size: 16px;
+  color: #fff;
+  padding: 20px 45px 20px 20px;
+  outline: none;
+}
+
+.inputbox input::placeholder {
+  color: #fff;
+}
+
+.inputbox i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #fff;
+}
+
+/* ================== Remember / Forget ================== */
+.rememberforget {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.rememberforget label {
+  margin: 5px;
+}
+
+.rememberforget a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.rememberforget a:hover {
+  text-decoration: underline;
+}
+
+/* ================== Buttons ================== */
+.btn {
+  width: 100%;
+  background: #ffb347;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-size: 19px;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 600;
+  padding: 10px;
+  margin-top: 10px;
+  transition: 0.3s ease-in-out;
+}
+
+.btn:hover {
+  background: #ae6b0c;
+  color: #fff;
+}
+
+/* ================== Register Link ================== */
+.registerLink {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.registerLink p a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.registerLink p a:hover {
+  text-decoration: underline;
+}
+
+#p {
+  color: #ffb347;
+}
+
+/* ================== Animations ================== */
+@keyframes landing {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+
+@keyframes landingRL {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes floatUpDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* ================== Media Queries ================== */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .text {
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px;
+    margin: 10px;
+  }
+
+  .text h1 {
+    font-size: 40px;
+  }
+
+  .text h3 {
+    font-size: 16px;
+  }
+
+  .wapper {
+    padding: 20px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .text {
+    top: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .text h1 {
+    font-size: 32px;
+  }
+
+  .text h3 {
+    font-size: 14px;
+  }
+
+  .wapper {
+    padding: 20px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 30px;
+  }
+}
+@media (max-width: 1080px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .text h1 {
+    font-size: 9vw;
+  }
+  .text h3 {
+    display: none;
+  }
+  .wapper {
+    padding: 5vh 5vw;
+    margin-top: 30%;
+  }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Room</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Scripts -->
+    <script defer src="models/face-api.min.js"></script>
+    <script src="https://media.twiliocdn.com/sdk/js/video/releases/2.21.1/twilio-video.min.js"></script>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="../home.html" class="logo"><span id="p">W</span>ebTeach</a>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="lef">
+        <ul>
+          <li><a href="../home.html" class="lol">Home</a></li>
+          <li><a href="../classes/" class="lol">Classes</a></li>
+          <li><a href="../exam/" class="lol">Exam</a></li>
+          <li>
+            <a id="acctive" href="meetingRoom.html" class="lol">Meeting room</a>
+          </li>
+
+          <button class="signUp" id="goToPage">
+            <i class="fas fa-sign-in-alt"></i>
+            <span id="authState">Sign In</span>
+          </button>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container" id="meetingContainer">
+      <h1>Meeting Room</h1>
+      <input
+        type="text"
+        id="meetingId"
+        placeholder="Enter Meeting ID"
+        required
+      />
+      <center>
+        <button onclick="joinMeeting()" class="control-btn" id="kkk">
+          Join
+        </button>
+      </center>
+      <p class="meeting-info">Join a virtual meeting instantly.</p>
+    </div>
+
+    <!-- Video container -->
+    <div id="videoContainerWrapper" style="display: none">
+      <div id="participantCount">0 participants</div>
+      <div style="text-align: center; padding: 20px">
+      <center>
+  <video
+    id="tutorVideo"
+    autoplay
+    playsinline
+    style="
+      width: 85%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 15px;
+      background: #000;
+    "
+  ></video>
+
+  <button id="fullscreenBtn"
+    onclick="toggleFullscreen('tutorVideo')"
+    style="margin-top: 10px; padding: 8px 16px; font-size: 14px; border-radius: 8px; background: #2c3e50; color: white; border: none; cursor: pointer;"
+  >
+    Fullscreen
+  </button>
+</center>
+      </div>
+
+      <!-- Emotion detection status -->
+      <div id="emotion-loader" style="display: none">
+        Loading emotion detection models...
+      </div>
+
+      <!-- Participants carousel -->
+      <div
+        id="studentCarousel"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+          padding: 15px;
+        "
+      ></div>
+    </div>
+
+    <!-- Engagement Analytics Panel (Only visible to tutor) -->
+    <div class="analytics-panel" id="analyticsPanel" style="display: none">
+      <div class="analytics-header">
+        <i class="fas fa-chart-line"></i>
+        Real-time Engagement
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Focused Students:</span>
+        <span class="emotion-count focused-count" id="focusedCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Happy Students:</span>
+        <span class="emotion-count happy-count" id="happyCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Sad Students:</span>
+        <span class="emotion-count sad-count" id="sadCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Angry Students:</span>
+        <span class="emotion-count angry-count" id="angryCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Surprised Students:</span>
+        <span class="emotion-count surprised-count" id="surprisedCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Confused Students:</span>
+        <span class="emotion-count confused-count" id="confusedCount">0</span>
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Distracted Students:</span>
+        <span class="emotion-count distracted-count" id="distractedCount"
+          >0</span
+        >
+      </div>
+
+      <div class="emotion-counter">
+        <span class="emotion-label">Away Students:</span>
+        <span class="emotion-count away-count" id="awayCount">0</span>
+      </div>
+
+      <div class="total-engagement">
+        <div class="engagement-percentage" id="engagementPercentage">0%</div>
+        <div class="engagement-label">Overall Engagement</div>
+      </div>
+    </div> 
+
+    <!-- Control buttons -->
+    <div class="button-container">
+      <button id="toggleCameraBtn" onclick="toggleCamera()" class="control-btn">
+        <i class="fas fa-video"></i>
+      </button>
+      <button
+        id="toggleMicBtn"
+        onclick="toggleMic()"
+        class="control-btn audio-active"
+      >
+        <i class="fas fa-microphone"></i>
+        <span class="audio-indicator"></span>
+      </button>
+      <button onclick="shareScreen()" class="control-btn" id="shareScreenBtn">
+        <i class="fas fa-desktop"></i>
+      </button>
+      <button onclick="leaveMeeting()" class="control-btn red">
+        <i class="fas fa-phone-slash"></i>
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

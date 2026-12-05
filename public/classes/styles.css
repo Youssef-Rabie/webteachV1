@@ -1,0 +1,372 @@
+:root {
+  --primary-color: #ffb247;
+  --secondary-color: #f5f7ff;
+  --danger-color: #ff4a4a;
+  --success-color: #4aff6b;
+  --text-color: #fff;
+  --light-text: #f1f1f1;
+  --border-color: rgb(234, 139, 5);
+  --shadow: 0 4px 12px rgb(234, 139, 5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to right, #c06c84, #6c5b7b, #355c7d);
+  min-height: 100vh;
+  color: #fff;
+  position: relative;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.redColor {
+  color: var(--text-color);
+}
+
+.lef {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.lef ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.lef ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s;
+  -webkit-transition: color 0.3s;
+  -moz-transition: color 0.3s;
+  -ms-transition: color 0.3s;
+  -o-transition: color 0.3s;
+  position: relative;
+}
+
+.lef ul li a:hover {
+  color: var(--primary-color);
+}
+
+#acctive {
+  color: var(--primary-color);
+  font-weight: 600;
+  border-bottom: 3px solid var(--primary-color);
+}
+.nav .lef ul li a::after {
+  content: "";
+  background-color: var(--primary-color);
+  bottom: 0;
+  left: 0;
+  width: 0;
+  position: absolute;
+}
+.nav .lef ul li a:hover::after {
+  width: 100%;
+  height: 2px;
+  transition: all 0.3s ease;
+}
+.signUp {
+  padding: 0.5rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.signUp:hover {
+  background-color: var(--border-color);
+}
+
+h1 {
+  padding: 2rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.class-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 0 2rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.class-card {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.class-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.class-card p {
+  color: #f1f1f1;
+  margin-bottom: 0.5rem;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--danger-color);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+.add-class-btn,
+.join-class-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background-color 0.3s;
+  z-index: 90;
+}
+
+.join-class-btn {
+  right: 7rem;
+  background-color: var(--primary-color);
+}
+
+.add-class-btn:hover,
+.join-class-btn:hover {
+  transform: scale(1.1);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal > div {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.modal input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.close-btn {
+  padding: 0.5rem 1.5rem;
+  background-color: var(--danger-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.close-btn:hover {
+  background-color: rgb(255, 4, 4);
+}
+
+.create-btn {
+  padding: 0.5rem 1.5rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.create-btn:hover {
+  background-color: var(--border-color);
+}
+.hamburger {
+  display: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.loading-spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top: 4px solid var(--primary-color);
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+#p {
+  color: #ffb347;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--light-text);
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding: 1rem;
+  }
+  .hamburger {
+    display: block;
+  }
+  .hamburger.i.fas.fa-bars::before {
+    width: 26px;
+    height: 21px;
+  }
+  .lef {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.95);
+    position: fixed;
+    top: 80px;
+    left: -768px;
+    width: 100%;
+    height: calc(100vh - 80px);
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  .lef.active {
+    left: 0;
+    position: absolute;
+    top: 108%;
+    height: 100vh;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: absolute;
+    top: 20%;
+    right: 37%;
+  }
+
+  .class-container {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 1rem;
+  }
+
+  .add-class-btn,
+  .join-class-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .join-class-btn {
+    right: 5rem;
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="login.css" />
+
+    <!-- Boxicons for icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+    rel="stylesheet"
+  />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="text">
+      <h1><span id="p">W</span>ebTeach</h1>
+      <h3>The best gate for learning!</h3>
+    </div>
+
+    <div class="wapper">
+      <form action="" onsubmit="handleLogin(event)">
+        <h1>Login</h1>
+
+        <div class="inputbox">
+          <input type="text" placeholder="Email" required id="email" />
+          <i class="bx bxs-user"></i>
+        </div>
+
+        <div class="inputbox">
+          <input
+            type="password"
+            placeholder="Password"
+            required
+            id="password"
+          />
+          <i class="bx bxs-lock-alt"></i>
+        </div>
+
+        <div class="rememberforget">
+          <label> <input type="checkbox" /> Remember me </label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn" id="goToPage">Login</button>
+
+        <div class="registerLink">
+          <p>
+            Don't have an account?
+            <a href="../register/index.html">Register</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <style>
+      /* small custom tweaks directly inside the page */
+      #email,
+      #password {
+        font-weight: bold;
+      }
+    </style>
+
+    <!-- Link to external JavaScript file -->
+    <script src="login.js"></script>
+  </body>
+</html>

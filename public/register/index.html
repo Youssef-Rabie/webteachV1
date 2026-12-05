@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign-Up</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Boxicons for icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="contaner">
+      <div class="text">
+        <h1><span id="p">W</span>ebTeach</h1>
+        <h3>The best gate for learning!</h3>
+        <!-- fixed small typo "beast" to "best" -->
+        <!-- LOL -->
+      </div>
+
+      <div class="wapper">
+        <form action="" onsubmit="handleSignUp(event)">
+          <h1>Sign Up</h1>
+
+          <div class="inputbox">
+            <input type="text" placeholder="Full Name" id="name" required />
+            <i class="bx bxs-user"></i>
+          </div>
+
+          <div class="inputbox">
+            <input
+              type="password"
+              placeholder="Password"
+              id="password"
+              required
+            />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+
+          <div class="inputbox">
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              id="confirmPassword"
+              required
+            />
+            <i class="bx bxs-lock-alt"></i>
+          </div>
+
+          <div class="inputbox">
+            <input type="date" id="date" required placeholder="Birth date" />
+            <i class="bx bx-calendar"></i>
+          </div>
+
+          <div class="inputbox">
+            <input type="email" placeholder="Email" id="email" required />
+            <i class="bx bxs-envelope"></i>
+          </div>
+
+          <div
+            class="inputbox user-role"
+            id="userRole"
+            style="display: flex; flex-direction: column; align-items: center"
+          >
+            <label style="margin-bottom: 5px">I am a:</label>
+            <div
+              style="
+                display: flex;
+                gap: 20px;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <label style="font-size: 14px">
+                <input
+                  type="radio"
+                  name="user_role"
+                  id="roleStudent"
+                  value="student"
+                  checked
+                  required
+                />
+                Student
+              </label>
+              <label style="font-size: 14px">
+                <input
+                  type="radio"
+                  name="user_role"
+                  id="roleTutor"
+                  value="tutor"
+                  required
+                />
+                Instructor
+              </label>
+            </div>
+          </div>
+
+          <div class="rememberforget">
+            <label>
+              <input type="checkbox" required /> Accept all our
+              <a href="terms.html">Terms & Conditions</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn" id="goToPage">Sign Up</button>
+
+          <div class="registerLink">
+            <p>
+              Already have an account?
+              <a href="../login/">Login</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Link to external JS file -->
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="assets/favicon/android-chrome-512x512.png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebTeach - Interactive Learning Platform</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="nav">
+      <a href="home.html" class="logo"><span id="p">W</span>ebTeach</a>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="lef">
+        <ul>
+          <li><a id="acctive" href="home.html">Home</a></li>
+          <li><a id="classesLink">Classes</a></li>
+          <li><a id="examLink">Exam</a></li>
+          <li><a id="meetingLink">Meeting room</a></li>
+
+          <button class="auth-btn" id="authButton">Login</button>
+        </ul>
+      </div>
+    </div>
+
+    <div class="landing">
+      <div class="animated-lines"></div>
+      <div class="pb">
+        <h1>Welcome to <span id="p">W</span>ebTeach !</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem">
+          The future of interactive learning
+        </p>
+        <button id="classesBtn">View Classes</button>
+        <button id="meetingBtn">Join Meeting</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="landingPost" id="landingPost">
+        <div class="img1">
+          <img src="assets/image.png" alt="Interactive meeting room" />
+          <h1>
+            The first interactive meeting room with facial expression
+            recognition feature!
+          </h1>
+          <p
+            style="
+              padding: 0 1rem;
+              color: var(--gray-color);
+              margin-bottom: 1.5rem;
+            "
+          >
+            Enhance your virtual meetings with real-time emotion detection and
+            engagement analytics.
+          </p>
+          <button id="meetingBtn2">Go to Meeting Room</button>
+        </div>
+        <div class="img2">
+          <img
+            src="assets/pexels-olia-danilevich-5088017.jpg"
+            alt="Exam feature"
+          />
+          <h1>
+            A quiz page that allows you to put questions and answers in a simple
+            and easy way!
+          </h1>
+          <p
+            style="
+              padding: 0 1rem;
+              color: var(--gray-color);
+              margin-bottom: 1.5rem;
+            "
+          >
+            Create and take assessments with our intuitive quiz platform.
+          </p>
+          <button id="examBtn">Check NOW!</button>
+        </div>
+      </div>
+    </div>
+    <a href="#landingPost" class="scroll-down">
+      <i class="fa-solid fa-angle-down"></i>
+    </a>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-logo">
+            <h2><span id="p">W</span>ebTeach.</h2>
+            <p>Easy way to learn and collaborate</p>
+          </div>
+          <div class="footer-links">
+            <h3>Fast Links</h3>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a id="footerClassesLink">Classes</a></li>
+              <li><a id="footerExamLink">Exam</a></li>
+              <li><a id="footerMeetingLink">Meeting room</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <ul>
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 <span id="p">W</span>ebTeach. All rights reserved to
+            <span id="p">W</span>ebTeach Team.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

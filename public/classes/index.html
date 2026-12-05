@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classroom</title>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+    rel="stylesheet"
+  />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="nav">
+      <a href="../home.html" class="logo"> <span id="p">W</span>ebTeach</a>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="lef">
+        <ul>
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="#" id="acctive">Classes</a></li>
+          <li><a href="../exam/">Exam</a></li>
+          <li><a href="../meetingroom/">Meeting room</a></li>
+        </ul>
+        <button class="signUp" id="goToPage"></button>
+      </div>
+    </div>
+        <h1>My Classes</h1>
+    <div class="class-container" id="classContainer">
+      <div class="loading">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <button class="add-class-btn" id="add-class-btn" onclick="openModal()">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button
+      class="join-class-btn"
+      id="join-class-btn"
+      onclick="openJoinModal()"
+    >
+      <i class="fas fa-key"></i>
+    </button>
+
+    <!-- Create Class Modal -->
+    <div class="modal" id="classModal">
+      <div>
+        <h2>Create New Class</h2>
+        <input type="text" id="className" placeholder="Class Name" />
+        <input type="text" id="classCode" placeholder="Class Code" />
+        <div class="modal-buttons">
+          <button class="close-btn  " onclick="closeModal()">Cancel</button>
+          <button class="create-btn" onclick="createClass()">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Join Class Modal -->
+    <div class="modal" id="joinModal">
+      <div>
+        <h2>Join a Class</h2>
+        <input type="text" id="joinClassCode" placeholder="Enter Class Code" />
+        <div class="modal-buttons">
+          <button class="close-btn" onclick="closeJoinModal()">Cancel</button>
+          <button class="create-btn" onclick="joinClass()">Join</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

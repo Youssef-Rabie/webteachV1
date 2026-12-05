@@ -1,0 +1,496 @@
+:root {
+  --primary-color: #ffb247;
+  --secondary-color: #f5f7ff;
+  --danger-color: #ff4a4a;
+  --success-color: #4aff6b;
+  --text-color: #fff;
+  --light-text: #f1f1f1;
+  --border-color: rgb(234, 139, 5);
+  --shadow: 0 4px 12px rgb(234, 139, 5);
+  --transition: all 0.3s ease;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to right, #c06c84, #6c5b7b, #355c7d);
+  color: #fff;
+  position: relative;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.lef {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav .lef ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s;
+  z-index: 1000000;
+  position: relative;
+}
+.nav .lef ul li a:hover {
+  color: #ffb247;
+}
+#acctive {
+  color: var(--primary-color);
+  font-weight: 600;
+  border-bottom: 3px solid var(--primary-color);
+}
+.nav .lef ul li a::after {
+  content: "";
+  background-color: var(--primary-color);
+  bottom: 0;
+  left: 0;
+  width: 0;
+  position: absolute;
+}
+.nav .lef ul li a:hover::after {
+  width: 100%;
+  height: 2px;
+  transition: all 0.3s ease;
+}
+.nav .lef ul li a:hover::after {
+  width: 100%;
+  height: 2px;
+  transition: all 0.3s ease;
+}
+.signUp {
+  padding: 0.5rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.signUp:hover {
+  background-color: var(--border-color);
+}
+.signUp i {
+  margin-right: 5px;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(234, 139, 5);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0;
+  color: #fff;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid rgb(234, 139, 5);
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: transparent;
+  color: #ffb247;
+}
+
+#kkk {
+  background-color: #ffb247;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  width: auto;
+  height: auto;
+  margin-top: 1rem;
+}
+#kkk:hover {
+  background-color: rgb(234, 139, 5);
+}
+
+.meeting-info {
+  color: #fff;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* Call control buttons - hidden by default */
+.button-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.control-btn {
+  background-color: #ffb247;
+  color: #fff;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+}
+
+.control-btn.red {
+  background-color: rgb(234, 139, 5);
+}
+
+.control-btn.disabled {
+  background-color: #95a5a6;
+  opacity: 0.7;
+}
+
+.control-btn i {
+  pointer-events: none;
+}
+
+/* Audio indicator */
+.audio-indicator {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 12px;
+  height: 12px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  display: none;
+}
+
+.audio-active .audio-indicator {
+  display: block;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Emotion detection styles */
+.participant-wrapper {
+  position: relative;
+  min-width: 200px;
+  margin: 0 10px;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.participant-video {
+  width: 100%;
+  height: 120px;
+  border-radius: 5px;
+  background: #000;
+  object-fit: cover;
+}
+
+.participant-name {
+  margin: 5px 0;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.participant-emotion {
+  font-size: 12px;
+  text-align: center;
+  padding: 3px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  color: #777;
+  font-style: italic;
+}
+
+.participant-emotion.away {
+  color: #e74c3c;
+}
+
+#emotion-loader {
+  text-align: center;
+  padding: 10px;
+  color: #777;
+}
+
+/* Participant counter */
+#participantCount {
+  text-align: center;
+  margin: 10px 0;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Active speaker highlight */
+.active-speaker {
+  box-shadow: 0 0 10px 3px rgba(46, 204, 113, 0.5) !important;
+}
+
+/* Audio level indicator */
+.audio-level {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  width: 10px;
+  height: 5px;
+  background-color: #2ecc71;
+  border-radius: 3px;
+  transition: height 0.1s ease;
+}
+
+/* Engagement Analytics Panel */
+.analytics-panel {
+  position: fixed;
+  top: 180px;
+  right: 20px;
+  width: 250px;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 90;
+  display: none;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffb347;
+}
+
+.analytics-header {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #fff;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.analytics-header i {
+  margin-right: 8px;
+  color: #e74c3c;
+}
+
+.emotion-counter {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.emotion-label {
+  font-weight: 500;
+}
+
+.emotion-count {
+  font-weight: bold;
+}
+
+/* Emotion-specific colors */
+.focused-count {
+  color: #2ecc71;
+}
+.happy-count {
+  color: #f39c12;
+}
+.sad-count {
+  color: #3498db;
+}
+.angry-count {
+  color: #e74c3c;
+}
+.surprised-count {
+  color: #9b59b6;
+}
+.disgusted-count {
+  color: #1abc9c;
+}
+.confused-count {
+  color: #34495e;
+}
+.fearful-count {
+  color: #d35400;
+}
+.bored-count {
+  color: #7f8c8d;
+}
+.away-count {
+  color: #e74c3c;
+}
+.distracted-count {
+  color: #95a5a6;
+}
+
+.total-engagement {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+}
+
+.engagement-percentage {
+  font-size: 24px;
+  margin: 5px 0;
+  color: #2ecc71;
+}
+
+.engagement-label {
+  font-size: 12px;
+  color: #f1f1f1;
+}
+#p {
+  color: #ffb347;
+}
+@media (max-width: 992px) {
+  .pb h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .lef {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.95);
+    position: fixed;
+    top: 80px;
+    left: -768px;
+    width: 100%;
+    height: calc(100vh - 80px);
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+  }
+
+  .lef.active {
+    left: 0;
+    position: absolute;
+    top: 107%;
+    height: 100vh;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: absolute;
+    top: 20%;
+    right: 29%;
+  }
+
+  .pb h1 {
+    font-size: 2rem;
+  }
+
+  .pb button {
+    width: 80%;
+    margin: 1rem auto;
+    display: block;
+  }
+
+  .img1,
+  .img2 {
+    width: 90%;
+    margin: 1rem 0;
+  }
+    .analytics-panel{
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav {
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .pb h1 {
+    font-size: 1.7rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .pb button {
+    width: 100%;
+  }
+  .analytics-panel{
+  position: absolute;
+  left: -100%;
+  }
+}

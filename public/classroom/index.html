@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+    rel="stylesheet"
+  />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class Details</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo"><a href="../home.html"><span id="p">W</span>ebTeach</a></div>
+      <div class="nav-links">
+        <a href="../home.html">Home</a>
+        <a href="../classes/">Classes</a>
+        <a href="../exam/">Exams</a>
+        <a href="../meetingroom/">Meeting Rooms</a>
+      </div>
+      <button id="authBtn" class="auth-btn signin-btn">Sign In</button>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Class Header -->
+      <div class="class-header" id="classHeader">
+        <h1 class="class-title" id="courseTitle">Loading...</h1>
+        <p class="class-meta" id="courseMeta">Loading course information...</p>
+      </div>
+
+      <!-- Students Card -->
+      <div class="card" id="studentsCard">
+        <div class="card-header">
+          <h2 class="card-title">
+            Enrolled Students
+            <span class="badge" id="studentCount">0</span>
+          </h2>
+        </div>
+        <div class="table-container">
+          <div class="loading">Loading students...</div>
+          <table class="data-table" id="studentsTable" style="display: none">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Date Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lectures Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            Lectures
+            <span class="badge" id="lectureCount">0</span>
+          </h2>
+        </div>
+        <div class="table-container">
+          <div class="loading">Loading lectures...</div>
+          <table class="data-table" id="lecturesTable" style="display: none">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Code</th>
+                <th>Date Created</th>
+                <th>Date Ended</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Files Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            Course Materials
+            <span class="badge" id="fileCount">0</span>
+          </h2>
+        </div>
+        <div class="table-container">
+          <div class="loading">Loading files...</div>
+          <table class="data-table" id="filesTable" style="display: none">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Date Uploaded</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Quizzes Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            Quizzes
+            <span class="badge" id="quizCount">0</span>
+          </h2>
+        </div>
+        <div class="table-container">
+          <div class="loading">Loading quizzes...</div>
+          <table class="data-table" id="quizzesTable" style="display: none">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Total Points</th>
+                <th>Passing %</th>
+                <th>Time Limit</th>
+                <th>Created At</th>
+                <th id="quizAttemptHeader">Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+      <button
+        id="addMeetingBtn"
+        class="fab fab-secondary"
+        title="Create Meeting"
+      >
+        <i class="fas fa-video"></i>
+      </button>
+      <button id="addFileBtn" class="fab" title="Add File">
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div id="fileModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">
+            <i class="fas fa-file-upload"></i> Upload File
+          </h3>
+          <button class="close-btn" onclick="closeModal('fileModal')">
+            &times;
+          </button>
+        </div>
+        <form id="fileForm">
+          <div class="form-group">
+            <label class="form-label" for="fileTitle">File Title</label>
+            <input type="text" id="fileTitle" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fileDescription">Description</label>
+            <input type="text" id="fileDescription" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fileUpload">Select File</label>
+            <input type="file" id="fileUpload" class="form-input" required />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" onclick="closeModal('fileModal')">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">Upload</button>
+          </div>
+        </form>
+      </div>
+    </div>
+<!-- Quiz Results Modal -->
+<div id="quizResultsModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="quizResultsTitle">
+        <i class="fas fa-poll"></i> Quiz Results
+      </h3>
+      <button class="close-btn" onclick="closeModal('quizResultsModal')">
+        &times;
+      </button>
+    </div>
+    <div class="table-container" style="max-height: 400px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Quiz Title</th>
+            <th>Score</th>
+            <th>Date Attempted</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="quizResultsBody"></tbody>
+      </table>
+      <div id="noQuizResults" style="text-align: center; padding: 20px; display: none;">
+        No quiz attempts found for this student.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('quizResultsModal')">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+    <!-- Meeting Creation Modal -->
+    <div id="meetingModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">
+            <i class="fas fa-video"></i> Create Video Conference
+          </h3>
+          <button class="close-btn" onclick="closeModal('meetingModal')">
+            &times;
+          </button>
+        </div>
+        <form id="meetingForm">
+          <div class="form-group">
+            <label class="form-label" for="meetingTitle">Session Title</label>
+            <input type="text" id="meetingTitle" class="form-input" required />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn"
+              onclick="closeModal('meetingModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Create Session
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Session Created Alert -->
+    <div id="sessionAlert" class="alert">
+      <button class="close-btn" onclick="hideAlert()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h3 class="alert-title">
+        <i class="fas fa-check-circle"></i> Session Created!
+      </h3>
+      <p class="alert-message">
+        Your video conference session has been successfully created.
+      </p>
+      <div class="alert-code" id="sessionCode">ABC123-XYZ456</div>
+      <div class="alert-buttons">
+        <button class="copy-btn" onclick="copySessionCode()">
+          <i class="fas fa-copy"></i> Copy Code
+        </button>
+        <button class="share-btn" onclick="shareSessionCode()">
+          <i class="fas fa-share-alt"></i> Share
+        </button>
+      </div>
+    </div>
+
+    <!-- Session Stats Modal -->
+    <div id="statsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="statsTitle">Lecture Engagement</h3>
+          <button class="close-btn" onclick="closeModal('statsModal')">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="stats-container">
+            <div class="stat-card focused-card">
+              <div class="stat-label">Focused Students</div>
+              <div class="stat-value" id="focusedCount">0</div>
+              <div class="stat-percentage" id="focusedPercent">0%</div>
+            </div>
+            <div class="stat-card confused-card">
+              <div class="stat-label">Away Students</div>
+              <div class="stat-value" id="awayCount">0</div>
+              <div class="stat-percentage" id="awayPercent">0%</div>
+            </div>
+            <div class="stat-card neutral-card">
+              <div class="stat-label">Happy Students</div>
+              <div class="stat-value" id="happyCount">0</div>
+              <div class="stat-percentage" id="happyPercent">0%</div>
+            </div>
+            <div class="stat-card other-card">
+              <div class="stat-label">Other Emotions</div>
+              <div class="stat-value" id="otherCount">0</div>
+              <div class="stat-percentage" id="otherPercent">0%</div>
+            </div>
+          </div>
+          <div
+            class="engagement-chart"
+            style="
+              position: relative;
+              width: 250px;
+              height: 250px;
+              margin: 0 auto;
+            "
+          >
+            <canvas id="engagementChart"></canvas>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" onclick="closeModal('statsModal')">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Favicon Links -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Android Chrome Icons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="../assets/favicon/android-chrome-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="../assets/favicon/android-chrome-512x512.png"
+    />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+    rel="stylesheet"
+  />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Standard Favicon -->
+    <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Exam</title>
+  </head>
+  <body>
+    <div class="nav">
+      <a href="../home.html" class="logo"> <span id="p">W</span>ebTeach</a>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <div class="lef">
+        <ul>
+          <li><a href="../home.html">Home</a></li>
+          <li><a href="../classes/">Classes</a></li>
+          <li><a href="#" id="acctive">Exam</a></li>
+          <li><a href="../meetingroom/">Meeting room</a></li>
+          <button class="auth-btn" id="authBtn">
+            <span class="user-email" id="userEmail"></span>
+          </button>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <h2>Online Exam</h2>
+
+      <!-- Tutor View -->
+      <div id="tutorView" class="hidden">
+        <!-- Initial Tutor Card -->
+        <div id="tutorInitialCard" class="card">
+          <h3>Create New Quiz</h3>
+          <input
+            type="text"
+            id="courseCode"
+            placeholder="Course Code"
+            required
+          />
+          <input type="text" id="quizTitle" placeholder="Quiz Title" required />
+          <div class="flex-row">
+            <input
+              type="number"
+              id="timeLimit"
+              placeholder="Time Limit (minutes)"
+              min="1"
+              required
+            />
+            <div class="passing-score-container">
+              <input
+                type="number"
+                id="passingScore"
+                placeholder="Passing Score"
+                min="1"
+                max="100"
+                required
+              />
+              <span class="passing-score-label">% required</span>
+            </div>
+          </div>
+          <button id="tutorContinueBtn">Continue</button>
+        </div>
+
+        <!-- Question Creation Card -->
+        <div id="questionCreationCard" class="card hidden">
+          <h3>Add Questions</h3>
+          <div id="currentQuestionCard" class="question">
+            <textarea
+              id="questionText"
+              placeholder="Enter question text"
+              rows="3"
+            ></textarea>
+            <input
+              type="number"
+              id="questionPoints"
+              placeholder="Points for this question"
+              min="1"
+              value=""
+            />
+            <div id="answerContainer">
+              <div class="answer-row">
+                <input
+                  type="text"
+                  class="answerInput"
+                  placeholder="Answer 1"
+                  required
+                />
+                <input type="radio" name="correctAnswer" value="0" checked />
+                <label>Correct</label>
+                <button class="danger" onclick="removeAnswer(this)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+              <div class="answer-row">
+                <input
+                  type="text"
+                  class="answerInput"
+                  placeholder="Answer 2"
+                  required
+                />
+                <input type="radio" name="correctAnswer" value="1" />
+                <label>Correct</label>
+                <button class="danger" onclick="removeAnswer(this)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <div class="flex-row">
+              <button
+                class="secondary"
+                onclick="addAnswerField()"
+                id="addAnswerBtn"
+              >
+                <i class="fas fa-plus"></i> Add Answer
+              </button>
+              <button class="secondary" onclick="clearQuestion()">
+                <i class="fas fa-broom"></i> Clear
+              </button>
+            </div>
+          </div>
+          <div class="flex-row">
+            <button onclick="addQuestion()">
+              <i class="fas fa-plus-circle"></i> Add Question
+            </button>
+            <button onclick="createQuiz()">
+              <i class="fas fa-save"></i> Create Quiz
+            </button>
+          </div>
+
+          <div id="questionList">
+            <div class="total-points" id="totalPointsDisplay">
+              Total Points: 0
+            </div>
+            <h4>Added Questions</h4>
+            <div id="questionsPreview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student View -->
+      <div id="studentView" class="hidden">
+        <!-- Initial Student Card -->
+        <div id="studentInitialCard" class="card">
+          <h3>Take Quiz</h3>
+          <input type="text" id="quizCode" placeholder="Quiz Code" required />
+          <button id="startQuizBtn">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Taking Card -->
+        <div id="quizTakingCard" class="card hidden">
+          <h3 id="quizTitleDisplay"></h3>
+          <div class="timer" id="timeLeft"></div>
+          <div id="quizQuestions"></div>
+          <button onclick="submitQuiz()">Submit Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Created Modal -->
+    <div id="quizCreatedModal" class="modal">
+      <div class="modal-content">
+        <h3>
+          <i class="fas fa-check-circle" style="color: #ffb247"></i> Quiz
+          Created Successfully!
+        </h3>
+        <p>
+          Share this code with your students to allow them to take the quiz:
+        </p>
+        <div class="quiz-code">
+          <span id="generatedQuizCode"></span>
+          <button class="copy-btn" onclick="copyQuizCode()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+        <div class="modal-buttons">
+          <button class="share-btn" onclick="shareQuizCode()">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+          <button class="close-btn" onclick="closeModal()">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
