@@ -170,9 +170,11 @@ async function startVideoSession(meetingId) {
     const userName =
       localStorage.getItem("name") + "||" + localStorage.getItem("email");
     const response = await fetch(
-      `${getBackendUrl("twilio/token.php")}?identity=${userName}&room=${meetingId}`
+      `${getBackendUrl("livekit/token.php")}?identity=${userName}&room=${meetingId}`
     );
     const data = await response.json();
+
+    window.__LK_URL = data.url;
 
     if (!data.token) {
       throw new Error("Failed to get access token");
@@ -944,7 +946,7 @@ async function leaveMeeting() {
     }
     if (localStorage.getItem("type") === "tutor") {
       fetch(
-        `${getBackendUrl("twilio/end.php")}?room=${lectureCode}`
+        `${getBackendUrl("livekit/end.php")}?room=${lectureCode}`
       );
     }
     // Optional: Show success message

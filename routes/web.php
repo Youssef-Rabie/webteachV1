@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClassroomController;
 use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\LiveKitController;
 use App\Http\Controllers\Api\MeetingController;
 use App\Http\Controllers\Api\QuizController;
 use App\Http\Controllers\Api\TwilioController;
@@ -41,6 +42,9 @@ Route::prefix('api')->group(function () {
 
         Route::get('twilio/token', [TwilioController::class, 'token']);
         Route::get('twilio/end', [TwilioController::class, 'end']);
+
+        Route::get('livekit/token', [LiveKitController::class, 'token']);
+        Route::get('livekit/end', [LiveKitController::class, 'end']);
     });
 });
 
