@@ -45,6 +45,11 @@ async function authApi(userEmail, userPassword) {
       localStorage.setItem("email", userEmail);
       alert("Welcome " + userEmail);
       window.location.href = "../home.html";
+    } else if (data.needs_verification) {
+      // The account exists but the email was never verified
+      localStorage.setItem("pending_email", data.user_email || userEmail);
+      alert(data.message || "Verify your email first.");
+      window.location.href = "../verify/index.html";
     } else {
       // Login failed (server returned success: false)
       alert(data.message || "Login failed");

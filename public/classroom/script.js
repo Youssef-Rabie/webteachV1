@@ -441,41 +441,26 @@ function renderCourseInfo(course) {
   } • Date Created: ${course.course_dateCreated.split(" ")[0]}`;
 }
 
-// Render students table
-function renderStudents(students) {
-  const tbody = document.querySelector("#studentsTable tbody");
-  const loading =
-    document.querySelector("#studentsTable").previousElementSibling;
+// Accept or reject a join request (tutor only)
+async function respondEnrolment(enrolmentId, action) {
+  const formData = new FormData();
+  formData.append("enrolment_id", enrolmentId);
+  formData.append("action", action);
 
-  tbody.innerHTML = "";
-
-  students.forEach((student) => {
-    const row = document.createElement("tr");
-    row.innerHTML = `
-                    <td>${student.user_name || "N/A"}</td>
-                    <td>${student.user_email}</td>
-                    <td>${formatDate(student.enrolment_dateCreated)}</td>
-                    <td><span class="status-badge ${
-                      student.enrolment_status === "accepted"
-                        ? "active"
-                        : "inactive"
-                    }">${student.enrolment_status}</span></td>
-                      <td>
-                  <button class="btn btn-success btn-sm" onclick='joinMeeting(${JSON.stringify(
-                  student.user_email
-                )})'>
-                    View Results
-                </button>
-            </td>
-                `;
-    tbody.appendChild(row);
-  });
-
-  studentCount.textContent = students.length;
-
-  // Hide loading and show table
-  loading.style.display = "none";
-  document.getElementById("studentsTable").style.display = "table";
+  try {
+    const response = await fetch(getBackendUrl("classes/respond_enrolment.php"), {
+      method: "POST",
+      body: formData,
+    });
+    const data = await response.json().catch(() => null);
+    alert(data?.message || "Done");
+    if (data?.success && currentCourseCode) {
+      await fetchCourseData(currentCourseCode);
+    }
+  } catch (error) {
+    console.error("Error updating enrolment:", error);
+    alert("Could not update the student. Please try again.");
+  }
 }
 
 // Render lectures table
@@ -803,11 +788,13 @@ function renderStudents(students) {
                         : "inactive"
                     }">${student.enrolment_status}</span></td>
                     <td>
-                      <button class="btn btn-success btn-sm" onclick='viewResults(${JSON.stringify(
-                        student
-                      )})'>
-                        View Results
-                      </button>
+                      ${
+                        student.enrolment_status === "pending"
+                          ? `<button class="btn btn-success btn-sm" onclick="respondEnrolment(${student.enrolment_id}, 'accept')">Accept</button>
+                             <button class="btn btn-danger btn-sm" onclick="respondEnrolment(${student.enrolment_id}, 'reject')">Reject</button>`
+                          : `<button class="btn btn-success btn-sm" onclick='viewResults(${JSON.stringify(student)})'>View Results</button>
+                             <button class="btn btn-danger btn-sm" onclick="respondEnrolment(${student.enrolment_id}, 'reject')">Remove</button>`
+                      }
                     </td>
                 `;
     tbody.appendChild(row);

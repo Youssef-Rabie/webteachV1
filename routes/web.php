@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('api')->group(function () {
     Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
     Route::post('auth/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+    Route::post('auth/verify_email', [AuthController::class, 'verify'])->middleware('throttle:20,1');
+    Route::post('auth/resend_code', [AuthController::class, 'resendCode'])->middleware('throttle:5,1');
 
     Route::middleware('auth')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
@@ -25,6 +27,7 @@ Route::prefix('api')->group(function () {
         Route::post('classes/create_class', [CourseController::class, 'store']);
         Route::post('classes/join_class', [CourseController::class, 'join']);
         Route::post('classes/delete_class', [CourseController::class, 'destroy']);
+        Route::post('classes/respond_enrolment', [CourseController::class, 'respond']);
 
         Route::post('classroom/fetch_class_data', [ClassroomController::class, 'data']);
         Route::post('classroom/add_file', [ClassroomController::class, 'addFile']);

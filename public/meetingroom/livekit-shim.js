@@ -13,6 +13,7 @@
   }
 
   const SRC = LK.Track.Source;
+  const CQ = LK.ConnectionQuality || {};
 
   function wrapTrack(lkTrack, source) {
     const w = {
@@ -159,6 +160,16 @@
           room.disconnect();
         } catch (e) {}
       },
+
+      // Text/JSON messages between participants (raise hand, camera policy...)
+      publishData(obj) {
+        try {
+          const payload = new TextEncoder().encode(JSON.stringify(obj));
+          return room.localParticipant.publishData(payload, { reliable: true });
+        } catch (e) {
+          console.error("[lk-shim] publishData", e);
+        }
+      },
     };
 
     function addParticipant(lkP) {
@@ -218,20 +229,26 @@
       })
       .on(LK.RoomEvent.ConnectionQualityChanged, (quality, lkP) => {
         const level =
-          quality === LK.ConnectionQuality.Excellent
-            ? 1
-            : quality === LK.ConnectionQuality.Good
-            ? 2
-            : 3;
+          quality === CQ.Excellent ? 1 : quality === CQ.Good ? 2 : 3;
         const p = adapter.participants.get(lkP.identity);
         if (p) p.emit("networkQualityLevelChanged", level);
+      })
+      .on(LK.RoomEvent.DataReceived, (payload, lkP) => {
+        let text = "";
+        try {
+          text = new TextDecoder().decode(payload);
+        } catch (e) {}
+        adapter.emit("dataReceived", {
+          text,
+          participantIdentity: lkP ? lkP.identity : null,
+        });
       })
       .on(LK.RoomEvent.Disconnected, () => {
         adapter.emit("disconnected");
       });
 
     await room.localParticipant.setCameraEnabled(true, {
-      resolution: LK.VideoPresets.h640.resolution,
+      resolution: { width: 640, height: 480, frameRate: 24 },
     });
     await room.localParticipant.setMicrophoneEnabled(true);
 
@@ -248,7 +265,7 @@
 
   async function createLocalVideoTrack() {
     const t = await LK.createLocalVideoTrack({
-      resolution: LK.VideoPresets.h640.resolution,
+      resolution: { width: 640, height: 480, frameRate: 24 },
     });
     return wrapTrack(t, SRC.Camera);
   }

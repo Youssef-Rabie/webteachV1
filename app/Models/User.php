@@ -22,6 +22,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'birth_date' => 'date',
             'last_access_at' => 'datetime',
+            'email_verified_at' => 'datetime',
         ];
     }
 

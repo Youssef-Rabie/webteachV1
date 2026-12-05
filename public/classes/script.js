@@ -37,7 +37,7 @@ async function createClass() {
   const adminEmail = localStorage.getItem("email");
   const adminName = localStorage.getItem("name");
 
-  if (!className || !classCode) {
+  if (!className) {
     alert("Please fill all fields");
     return;
   }

@@ -63,12 +63,21 @@ async function authApi(userName, userEmail, userPassword, userDate, userType) {
     const data = await response.json();
     console.log("Response:", data);
 
-    if (data.success) {
+    if (data.success && data.needs_verification) {
+      // The account is created but locked until the emailed code is entered
+      localStorage.setItem("pending_email", data.user_email || userEmail);
+      alert(data.message || "We sent you a verification code.");
+      window.location.href = "../verify/index.html";
+    } else if (data.success) {
       localStorage.setItem("email", userEmail);
       localStorage.setItem("name", userName);
       localStorage.setItem("type", userType);
       alert("Welcome " + userEmail);
       window.location.href = "../home.html";
+    } else if (data.needs_verification) {
+      localStorage.setItem("pending_email", data.user_email || userEmail);
+      alert(data.message || "We sent you a verification code.");
+      window.location.href = "../verify/index.html";
     } else {
       alert(data.message || "Signup failed.");
     }

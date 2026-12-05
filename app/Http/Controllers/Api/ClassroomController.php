@@ -26,7 +26,16 @@ class ClassroomController extends Controller
             return response()->json(['success' => false, 'message' => 'No course found with that code', 'data' => []]);
         }
         if (! $course->canBeAccessedBy($user)) {
-            return response()->json(['success' => false, 'message' => 'You do not have access to this course.', 'data' => []], 403);
+            $pending = $course->enrollments()
+                ->where('user_id', $user->id)->where('status', 'pending')->exists();
+
+            return response()->json([
+                'success' => false,
+                'message' => $pending
+                    ? 'Your join request is still waiting for the tutor to accept it.'
+                    : 'You do not have access to this course.',
+                'data' => [],
+            ], 403);
         }
         $isTutor = $course->tutor_id === $user->id;
 

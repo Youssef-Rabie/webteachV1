@@ -38,24 +38,34 @@ class CourseController extends Controller
 
         $v = Validator::make($request->all(), [
             'class_title' => 'required|string|max:255',
-            'class_code' => 'required|string|max:255',
+            'class_code' => 'nullable|string|max:255',
         ]);
         if ($v->fails()) {
             return response()->json(['success' => false, 'message' => 'Missing required fields.']);
         }
 
-        if (Course::where('code', $request->input('class_code'))->exists()) {
+        // The code is generated on the server unless the tutor typed one.
+        $code = trim((string) $request->input('class_code'));
+        if ($code === '') {
+            do {
+                $code = self::generateCode();
+            } while (Course::where('code', $code)->exists());
+        } elseif (Course::where('code', $code)->exists()) {
             return response()->json(['success' => false, 'message' => 'Course code already exists.']);
         }
 
         Course::create([
             'tutor_id' => $user->id,
-            'code' => $request->input('class_code'),
+            'code' => $code,
             'title' => $request->input('class_title'),
             'status' => 'enabled',
         ]);
 
-        return response()->json(['success' => true, 'message' => 'Course created successfully.']);
+        return response()->json([
+            'success' => true,
+            'message' => 'Course created. Code: '.$code,
+            'course_code' => $code,
+        ]);
     }
 
     public function join(Request $request): JsonResponse
@@ -76,13 +86,22 @@ class CourseController extends Controller
 
         $enrollment = Enrollment::firstOrCreate(
             ['course_id' => $course->id, 'user_id' => $user->id],
-            ['status' => 'accepted']
+            ['status' => 'pending']
         );
         if (! $enrollment->wasRecentlyCreated) {
-            return response()->json(['success' => false, 'message' => 'Already requested.']);
+            $msg = match ($enrollment->status) {
+                'pending' => 'Your request is waiting for the tutor to accept it.',
+                'accepted' => 'You are already in this class.',
+                default => 'Already requested.',
+            };
+
+            return response()->json(['success' => false, 'message' => $msg]);
         }
 
-        return response()->json(['success' => true, 'message' => 'Joined the class successfully.']);
+        return response()->json([
+            'success' => true,
+            'message' => 'Join request sent. The tutor has to accept it first.',
+        ]);
     }
 
     public function destroy(Request $request): JsonResponse
@@ -100,5 +119,44 @@ class CourseController extends Controller
         $course->delete(); // children are removed by foreign key cascade
 
         return response()->json(['success' => true, 'message' => 'Course Deleted Successfully']);
+    }
+
+    /** Accept or reject a join request. Reject removes the student from the class. */
+    public function respond(Request $request): JsonResponse
+    {
+        $v = Validator::make($request->all(), [
+            'enrolment_id' => 'required|integer',
+            'action' => 'required|in:accept,reject',
+        ]);
+        if ($v->fails()) {
+            return response()->json(['success' => false, 'message' => 'Missing required fields.']);
+        }
+
+        $enrollment = Enrollment::with('course')->find((int) $request->input('enrolment_id'));
+        if (! $enrollment || ! $enrollment->course || $enrollment->course->tutor_id !== $request->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Not allowed'], 403);
+        }
+
+        if ($request->input('action') === 'accept') {
+            $enrollment->update(['status' => 'accepted']);
+
+            return response()->json(['success' => true, 'message' => 'Student accepted.']);
+        }
+
+        $enrollment->delete();
+
+        return response()->json(['success' => true, 'message' => 'Student removed from the class.']);
+    }
+
+    /** Six characters, no I/O/0/1 so they are easy to read out loud. */
+    private static function generateCode(): string
+    {
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $code = '';
+        for ($i = 0; $i < 6; $i++) {
+            $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+        }
+
+        return $code;
     }
 }

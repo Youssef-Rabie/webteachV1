@@ -56,6 +56,24 @@ const participantCountElement = document.getElementById("participantCount");
 const authButton = document.getElementById("goToPage");
 const authStateSpan = document.getElementById("authState");
 const analyticsPanel = document.getElementById("analyticsPanel");
+const screenShareVideo = document.getElementById("screenShareVideo");
+const stageElement = document.getElementById("stage");
+const raiseHandBtn = document.getElementById("raiseHandBtn");
+const meetingSettings = document.getElementById("meetingSettings");
+const allowCameraOffCheckbox = document.getElementById("allowStudentCameraOff");
+
+let studentsCanTurnCameraOff = true;
+let handRaised = false;
+
+function isTutorUser() {
+  return !!tutorEmail && localStorage.getItem("email") === tutorEmail;
+}
+
+function sendDataMessage(payload) {
+  if (currentRoom && typeof currentRoom.publishData === "function") {
+    currentRoom.publishData(payload);
+  }
+}
 
 // Emotion counter elements
 const focusedCountElement = document.getElementById("focusedCount");
@@ -204,7 +222,17 @@ async function startVideoSession(meetingId) {
     currentRoom.on("participantConnected", (participant) => {
       setupParticipant(participant);
       updateParticipantCount();
+
+      // A newcomer needs the current camera policy
+      if (isTutorUser() && allowCameraOffCheckbox) {
+        sendDataMessage({
+          type: "camera-policy",
+          allowCameraOff: allowCameraOffCheckbox.checked,
+        });
+      }
     });
+
+    currentRoom.on("dataReceived", (msg) => handleDataMessage(msg));
 
     currentRoom.on("participantDisconnected", (participant) => {
       removeParticipant(participant.identity);
@@ -337,26 +365,21 @@ function setupAudioLevelIndicator(participant) {
 }
 
 function attachLocalVideo(track) {
-  const isTutor = localStorage.getItem("email") === tutorEmail;
-  
-  if (isTutor) {
-    // Local participant is tutor - show on main screen
-    tutorVideo.srcObject = new MediaStream([track.mediaStreamTrack]);
-    tutorVideo.play().catch(console.error);
-  } else {
-    // Local participant is student - show in carousel
-    const participantId = sanitizeId(
-      localStorage.getItem("name") + "||" + localStorage.getItem("email")
-    );
-    createParticipantVideoElement(track, participantId);
-  }
-
-  // Start emotion detection for local participant
   const participantId = sanitizeId(
     localStorage.getItem("name") + "||" + localStorage.getItem("email")
   );
-  if (!participantEmotionTrackers[participantId]) {
-    startEmotionDetection(isTutor ? tutorVideo : document.getElementById(`video-${participantId}`), participantId);
+
+  if (isTutorUser()) {
+    // The tutor's own camera is the main video
+    tutorVideo.srcObject = new MediaStream([track.mediaStreamTrack]);
+    tutorVideo.play().catch(console.error);
+
+    if (!participantEmotionTrackers[participantId]) {
+      startEmotionDetection(tutorVideo, participantId);
+    }
+  } else {
+    // A student sees their own tile, without an emotion label
+    createParticipantVideoElement(track, participantId);
   }
 }
 
@@ -385,32 +408,28 @@ function onTrackSubscribed(track, participantIdentity) {
     else document.body.appendChild(audioElement); // fallback
   }
  else if (track.kind === "video") {
-    const attachedElement = track.attach();
-    attachedElement.autoplay = true;
-    attachedElement.playsInline = true;
+    // A screen share always goes on the big stage, whoever shares it
+    if (track.screenShare) {
+      showRemoteScreenShare(track);
+      return;
+    }
 
     if (isTutor) {
-      if (track.screenShare) {
-        // Show screen share in separate container, don't replace main video
-        const screenShareContainer = document.getElementById("tutorScreenShare");
-        screenShareContainer.innerHTML = "";
-        screenShareContainer.appendChild(attachedElement);
-        screenShareContainer.style.display = "block";
-        tutorVideo.style.display = "none";
-      } else {
-        // Restore camera
-        tutorVideo.srcObject = new MediaStream([track.mediaStreamTrack]);
-        tutorVideo.play().catch(console.error);
-        tutorVideo.style.display = "block";
+      // The tutor's camera is the main video for everyone
+      tutorVideo.srcObject = new MediaStream([track.mediaStreamTrack]);
+      tutorVideo.play().catch(console.error);
 
-        const screenShareContainer = document.getElementById("tutorScreenShare");
-        screenShareContainer.innerHTML = "";
-        screenShareContainer.style.display = "none";
+      const tutorParticipantId = sanitizeId(participantIdentity);
+      if (isTutorUser() && !participantEmotionTrackers[tutorParticipantId]) {
+        startEmotionDetection(tutorVideo, tutorParticipantId);
       }
-    } else {
-      // Student participant
-      createParticipantVideoElement(attachedElement, participantIdentity);
+      return;
     }
+
+    // Students only ever see the tutor, never the other students
+    if (!isTutorUser()) return;
+
+    createParticipantVideoElement(track, participantIdentity);
   }
 }
 
@@ -435,18 +454,37 @@ function createParticipantVideoElement(videoElementOrTrack, participantIdentity)
   video.playsInline = true;
   video.className = "participant-video";
 
+  const identityEmail = participantIdentity.split("||")[1];
+  const isSelf = identityEmail === localStorage.getItem("email");
+
   const nameLabel = document.createElement("div");
   nameLabel.className = "participant-name";
   nameLabel.textContent = participantIdentity.split("||")[0];
 
-  const emotionDisplay = document.createElement("div");
-  emotionDisplay.className = "participant-emotion away";
-  emotionDisplay.id = `emotion-${participantId}`;
-  emotionDisplay.textContent = "Away from meeting";
+  // Shown instead of the video when the camera is off
+  const avatar = document.createElement("div");
+  avatar.className = "participant-avatar";
+  avatar.textContent = (participantIdentity.split("||")[0] || "?")
+    .trim()
+    .charAt(0);
+
+  const handBadge = document.createElement("div");
+  handBadge.className = "hand-badge";
+  handBadge.textContent = "\u270b";
 
   wrapper.appendChild(video);
+  wrapper.appendChild(avatar);
   wrapper.appendChild(nameLabel);
-  wrapper.appendChild(emotionDisplay);
+  wrapper.appendChild(handBadge);
+
+  // A student never sees their own emotion, so no label and no detection
+  if (!isSelf) {
+    const emotionDisplay = document.createElement("div");
+    emotionDisplay.className = "participant-emotion away";
+    emotionDisplay.id = `emotion-${participantId}`;
+    emotionDisplay.textContent = "Away from meeting";
+    wrapper.appendChild(emotionDisplay);
+  }
 
   // Ensure the student videos are appended to the carousel
   const studentCarousel = document.getElementById("studentCarousel");
@@ -457,16 +495,18 @@ function createParticipantVideoElement(videoElementOrTrack, participantIdentity)
     console.error("Student carousel element not found.");
   }
 
-  // Emotion detection
-  startEmotionDetection(video, participantId);
+  // Emotion detection (never on your own tile)
+  if (!isSelf) {
+    startEmotionDetection(video, participantId);
 
-  participantEmotionTrackers[participantId] = {
-    videoElement: video,
-    intervalId: null,
-  };
+    participantEmotionTrackers[participantId] = {
+      videoElement: video,
+      intervalId: null,
+    };
 
-  participantEmotionStates[participantId] = "away";
-  updateEmotionCount(participantId, "away");
+    participantEmotionStates[participantId] = "away";
+    updateEmotionCount(participantId, "away");
+  }
 }
 
 function startEmotionDetection(videoElement, participantId) {
@@ -669,6 +709,15 @@ async function sendEmotionData(data) {
 function removeTrack(track, participantIdentity) {
   const participantId = sanitizeId(participantIdentity);
 
+  if (track && track.screenShare) {
+    // Never detach the stage element itself, only clear it
+    try {
+      if (typeof track.detach === "function") track.detach();
+    } catch (e) {}
+    hideScreenShare();
+    return;
+  }
+
   // Detach and remove all DOM elements attached to this track
   const elements = track.detach();
   elements.forEach((el) => {
@@ -693,7 +742,7 @@ function removeParticipant(participantIdentity) {
   );
 
   if (wrapper) {
-    studentCarousel.removeChild(wrapper);
+    wrapper.remove();
   }
 
   // Clean up emotion detection
@@ -712,6 +761,11 @@ function removeParticipant(participantIdentity) {
 }
 
 function updateParticipantCount() {
+  // Students don't see how many people are in the meeting
+  if (!isTutorUser()) {
+    participantCountElement.style.display = "none";
+    return;
+  }
   const count = currentRoom ? currentRoom.participants.size : 0;
   participantCountElement.textContent = `${count} participant${
     count !== 1 ? "s" : ""
@@ -786,11 +840,16 @@ function ensureAudioContext() {
 function updateButtonStates() {
   if (!currentRoom) return;
 
-  // Update camera button
-  const videoEnabled =
-    currentRoom.localParticipant.videoTracks.size > 0 &&
-    Array.from(currentRoom.localParticipant.videoTracks.values())[0].track
-      .isEnabled;
+  // Update camera button (ignore the screen-share track)
+  const videoPublications = Array.from(
+    currentRoom.localParticipant.videoTracks.values()
+  );
+  const cameraPublication = videoPublications.find(
+    (publication) => publication.track && !publication.track.screenShare
+  );
+  const videoEnabled = !!(
+    cameraPublication && cameraPublication.track.isEnabled
+  );
   toggleCameraBtn.innerHTML = videoEnabled
     ? '<i class="fas fa-video"></i>'
     : '<i class="fas fa-video-slash"></i>';
@@ -811,13 +870,24 @@ function updateButtonStates() {
 function toggleCamera() {
   if (!currentRoom) return;
 
+  // The tutor can lock cameras on
+  if (!isTutorUser() && !studentsCanTurnCameraOff) {
+    alert("The tutor turned camera muting off in this meeting.");
+    return;
+  }
+
+  let enabled = true;
   currentRoom.localParticipant.videoTracks.forEach((publication) => {
-    if (publication.track) {
+    if (publication.track && !publication.track.screenShare) {
       const newState = !publication.track.isEnabled;
       publication.track.enable(newState);
+      enabled = newState;
       updateButtonStates();
     }
   });
+
+  // Tell the tutor so the tile can show the name instead
+  sendDataMessage({ type: "camera-state", on: enabled });
 }
 
 function toggleMic() {
@@ -841,76 +911,152 @@ async function shareScreen() {
   if (!currentRoom) return;
 
   try {
-    const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    const screenStream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+    });
     const screenTrack = screenStream.getVideoTracks()[0];
 
-    // Stop and unpublish current video tracks
-    let previousVideoTrack = null;
-    currentRoom.localParticipant.videoTracks.forEach((publication) => {
-      previousVideoTrack = publication.track;
-      publication.track.stop();
-      currentRoom.localParticipant.unpublishTrack(publication.track);
-    });
+    // The camera stays published: screen + camera + teaching at the same time
+    const screenPublication = await currentRoom.localParticipant.publishTrack(
+      screenTrack
+    );
 
-    await currentRoom.localParticipant.publishTrack(screenTrack);
+    showLocalScreenShare(screenTrack);
     updateButtonStates();
 
-    // Replace video element with screen stream if tutor
-    if (localStorage.getItem("email") === tutorEmail) {
-      tutorVideo.srcObject = new MediaStream([screenTrack]);
-      tutorVideo.play().catch(console.error);
-    }
-
     screenTrack.onended = async () => {
-      currentRoom.localParticipant.unpublishTrack(screenTrack);
-      screenTrack.stop();
-
       try {
-        const cameraTrack = await Twilio.Video.createLocalVideoTrack({
-          width: 640,
-          height: 480,
-        });
-
-        await currentRoom.localParticipant.publishTrack(cameraTrack);
-
-        // Re-attach local camera video for tutor or student
-        if (localStorage.getItem("email") === tutorEmail) {
-          tutorVideo.srcObject = new MediaStream([cameraTrack.mediaStreamTrack]);
-          tutorVideo.play().catch(console.error);
-        } else {
-          const participantId = sanitizeId(
-            localStorage.getItem("name") + "||" + localStorage.getItem("email")
-          );
-          const localVideo = document.getElementById(`video-${participantId}`);
-          if (localVideo) {
-            localVideo.srcObject = new MediaStream([cameraTrack.mediaStreamTrack]);
-            localVideo.play().catch(console.error);
-          }
-        }
-
-        updateButtonStates();
-      } catch (error) {
-        console.error("Error restarting camera after screen share:", error);
-        alert("Could not restart camera after screen sharing. You may need to refresh the page.");
+        await currentRoom.localParticipant.unpublishTrack(
+          screenPublication && screenPublication.track
+            ? screenPublication.track
+            : screenTrack
+        );
+        screenTrack.stop();
+      } catch (e) {
+        console.error("Error stopping screen share:", e);
       }
+      hideScreenShare();
+      updateButtonStates();
     };
   } catch (error) {
     console.error("Error sharing screen:", error);
-    alert("Error sharing screen. Please try again.");
+    if (error && error.name !== "NotAllowedError") {
+      alert("Error sharing screen. Please try again.");
+    }
   }
+}
+
+function showLocalScreenShare(screenTrack) {
+  screenShareVideo.srcObject = new MediaStream([screenTrack]);
+  screenShareVideo.play().catch(console.error);
+  setSharingMode(true);
+}
+
+function showRemoteScreenShare(track) {
+  if (typeof track.attach === "function") {
+    track.attach(screenShareVideo);
+  } else {
+    screenShareVideo.srcObject = new MediaStream([track.mediaStreamTrack]);
+  }
+  screenShareVideo.play().catch(console.error);
+  setSharingMode(true);
+}
+
+function setSharingMode(on) {
+  if (!stageElement) return;
+  stageElement.classList.toggle("sharing", on);
+}
+
+function hideScreenShare() {
+  if (screenShareVideo) {
+    screenShareVideo.srcObject = null;
+  }
+  setSharingMode(false);
+}
+
+// Small JSON messages between participants (camera policy, camera state, hand)
+function handleDataMessage(msg) {
+  let data = null;
+  try {
+    data = JSON.parse(msg.text);
+  } catch (e) {
+    return;
+  }
+  if (!data || !data.type) return;
+
+  const senderId = sanitizeId(msg.participantIdentity || "");
+  const wrapper = document.querySelector(
+    `[data-participant-id="${senderId}"]`
+  );
+
+  if (data.type === "camera-policy") {
+    applyCameraPolicy(!!data.allowCameraOff);
+  } else if (data.type === "camera-state") {
+    if (wrapper) wrapper.classList.toggle("camera-off", !data.on);
+  } else if (data.type === "raise-hand") {
+    if (wrapper) wrapper.classList.toggle("hand-raised", !!data.raised);
+  }
+}
+
+function applyCameraPolicy(allow) {
+  studentsCanTurnCameraOff = allow;
+
+  // The tutor's own controls are not affected
+  if (isTutorUser()) return;
+
+  toggleCameraBtn.classList.toggle("locked", !allow);
+  toggleCameraBtn.title = allow ? "" : "The tutor locked the cameras on";
+
+  if (!allow) {
+    // Turn the camera back on if it was off
+    if (currentRoom) {
+      currentRoom.localParticipant.videoTracks.forEach((publication) => {
+        if (
+          publication.track &&
+          !publication.track.screenShare &&
+          !publication.track.isEnabled
+        ) {
+          publication.track.enable(true);
+        }
+      });
+    }
+    updateButtonStates();
+    sendDataMessage({ type: "camera-state", on: true });
+  }
+}
+
+function onCameraPolicyChange() {
+  if (!allowCameraOffCheckbox) return;
+  sendDataMessage({
+    type: "camera-policy",
+    allowCameraOff: allowCameraOffCheckbox.checked,
+  });
+}
+
+function toggleRaiseHand() {
+  handRaised = !handRaised;
+
+  if (raiseHandBtn) {
+    raiseHandBtn.classList.toggle("raised", handRaised);
+    raiseHandBtn.title = handRaised ? "Lower your hand" : "Raise your hand";
+  }
+
+  sendDataMessage({ type: "raise-hand", raised: handRaised });
 }
 
 function updateControlsBasedOnUserType() {
   const shareScreenBtn = document.getElementById("shareScreenBtn");
-  if (shareScreenBtn) {
-    // Only show share screen button for tutors
-    if (localStorage.getItem("email") === tutorEmail) {
-      shareScreenBtn.style.display = "flex";
-    } else {
-      shareScreenBtn.style.display = "none";
-    }
-  }
+  const tutor = isTutorUser();
+
+  // Everyone can share their screen now
+  if (shareScreenBtn) shareScreenBtn.style.display = "flex";
+
+  // Raise hand is for students, meeting settings for the tutor
+  if (raiseHandBtn) raiseHandBtn.style.display = tutor ? "none" : "flex";
+  if (meetingSettings) meetingSettings.style.display = tutor ? "block" : "none";
+  if (!tutor) participantCountElement.style.display = "none";
 }
+
 async function leaveMeeting() {
   // Get the lecture code and user email from wherever they're stored
   const lectureCode = currentRoom?.name || getCurrentLectureCode(); // Adjust based on your implementation
@@ -979,7 +1125,14 @@ function cleanupSession() {
 
   // Clear video elements
   tutorVideo.srcObject = null;
+  hideScreenShare();
   studentCarousel.innerHTML = "";
+
+  // Reset hand and camera policy
+  handRaised = false;
+  if (raiseHandBtn) raiseHandBtn.classList.remove("raised");
+  if (allowCameraOffCheckbox) allowCameraOffCheckbox.checked = true;
+  studentsCanTurnCameraOff = true;
 
   // Show meeting container again
   meetingContainer.style.display = "block";
